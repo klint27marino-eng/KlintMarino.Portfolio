@@ -511,7 +511,7 @@
   .ht-pair { display: grid; grid-template-columns: 1fr auto 1fr; gap: 16px; align-items: center; }
   .ht-side { display: flex; flex-direction: column; gap: 12px; align-items: center; margin: 0; min-width: 0; }
   .ht-side .phone { max-width: 220px; }
-  .ht-side .phone-notch { display: none; } /* keep the burned-in hook text visible */
+  .ht-side .phone-notch, .win-card .phone-notch { display: none; } /* keep the burned-in hook text visible */
   .ht-label { font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: .1em; padding: 5px 11px; border-radius: 100px; white-space: nowrap; }
   .ht-label.a { color: var(--amber); background: rgba(255,176,32,.12); border: 1px solid rgba(255,176,32,.45); }
   .ht-label.b { color: #C4AAFF; background: rgba(139,92,246,.14); border: 1px solid rgba(139,92,246,.5); }
@@ -686,6 +686,19 @@
     padding: 6px 10px; border-radius: 100px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.35); }
   .phone.no-video { cursor: pointer; }
 
+  .sample-flag { color: var(--amber); font-weight: 600; }
+  .win-more {
+    flex: 0 0 min(300px, 70vw); scroll-snap-align: start; border-radius: 26px; padding: 30px 26px;
+    display: flex; flex-direction: column; justify-content: center; gap: 14px;
+    border: 1px dashed rgba(255,176,32,.5); background: radial-gradient(120% 80% at 0% 0%, rgba(255,176,32,.12), transparent 60%), rgba(255,255,255,.02);
+    transition: border-color .4s, background-color .4s, transform .5s var(--ease-out);
+  }
+  .win-more:hover { border-style: solid; border-color: var(--amber); background-color: rgba(255,176,32,.06); transform: translateY(-4px); }
+  .wm-plus { width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; font-family: var(--font-display); font-size: 30px;
+    color: #1a1206; background: linear-gradient(135deg, #FFD27A, var(--amber)); box-shadow: 0 0 24px rgba(255,176,32,.5); }
+  .win-more strong { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; font-size: 34px; line-height: 1; }
+  .win-more p { font-size: 14px; color: var(--ink-soft); line-height: 1.55; }
+  .win-more em { font-style: normal; font-family: var(--font-mono); font-size: 12px; color: var(--amber); letter-spacing: .04em; }
   .win-controls { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
   .win-progress { flex: 1; height: 2px; background: var(--line); border-radius: 2px; overflow: hidden; }
   .win-progress i { display: block; height: 100%; width: 100%; background: var(--amber); transform-origin: 0 50%; transform: scaleX(var(--p, .2)); transition: transform .2s linear; }
@@ -922,7 +935,7 @@
         <h2 class="section-title split">Ads that are <span class="serif">still</span> spending</h2>
         <p class="lead-badge" data-reveal style="--d:.3s"><span class="lb-star">★</span>Lead editor for PaperFlight's Meta ads</p>
       </div>
-      <p class="section-note" data-reveal style="--d:.2s">Ads I edited that are still running on Meta. Each one links to its public Ad Library listing, so you can check it yourself.</p>
+      <p class="section-note" data-reveal style="--d:.2s"><strong class="sample-flag">Just a sample</strong> of my winners. There are many more running right now. Each one links to its public Ad Library listing, so you can check it yourself.</p>
     </div>
     <div class="win-stats" id="winStats" data-reveal></div>
     <div class="win-wrap" data-reveal style="--d:.15s">
@@ -1247,6 +1260,9 @@
      featured: true pins the ad first with a "Best seller" ribbon (optional)
    Other cards are sorted automatically by how long they've been running.
    ===================================================================== */
+// "Many more winners" card at the end of the carousel links here (PaperFlight's live ads)
+const MORE_WINNERS_URL = 'https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=ALL&media_type=all&search_type=page&view_all_page_id=896259790229644';
+
 const WINNERS = [
   {
     brand: 'PaperFlight',
@@ -1256,7 +1272,7 @@ const WINNERS = [
     length: '0:22',
     started: '2026-10-21',
     ended: null,
-    video: '',
+    video: 'https://res.cloudinary.com/pot1alz4/video/upload/q_auto,w_720/v1796072284/v10.2.mp4',
     adLibrary: 'https://www.facebook.com/ads/library/?id=2770282446706887'
   },
   {
@@ -1280,7 +1296,7 @@ const WINNERS = [
     length: '0:51',
     started: '2026-10-28',
     ended: null,
-    video: '',
+    video: 'https://res.cloudinary.com/pot1alz4/video/upload/q_auto,w_720/v1796072748/c9.2.mp4',
     adLibrary: 'https://www.facebook.com/ads/library/?id=2202035604049147'
   },
   {
@@ -1291,7 +1307,7 @@ const WINNERS = [
     length: '0:46',
     started: '2026-11-12',
     ended: null,
-    video: '',
+    video: 'https://res.cloudinary.com/pot1alz4/video/upload/q_auto,w_720/v1796073165/e7.1.mp4',
     adLibrary: 'https://www.facebook.com/ads/library/?id=1831111251466494'
   },
   {
@@ -1302,7 +1318,7 @@ const WINNERS = [
     length: '0:48',
     started: '2026-11-12',
     ended: null,
-    video: '',
+    video: 'https://res.cloudinary.com/pot1alz4/video/upload/q_auto,w_720/v1796073166/e5.1.mp4',
     adLibrary: 'https://www.facebook.com/ads/library/?id=903689022795839'
   },
   {
@@ -1362,12 +1378,18 @@ const WINNERS = [
         <div class="win-foot"><span>Since ${fmtDate(a.start)}</span><a href="${esc(a.adLibrary)}" target="_blank" rel="noopener">Ad Library ↗</a></div>
       </div>
     </article>`;
-  }).join('');
+  }).join('') + `
+    <a class="win-more" href="${MORE_WINNERS_URL}" target="_blank" rel="noopener">
+      <span class="wm-plus">+</span>
+      <strong>Many more<br>winners live</strong>
+      <p>These ${ads.length} are just a sample. Browse the full PaperFlight Ad Library to see more of my ads running right now.</p>
+      <em>Open Ad Library ↗</em>
+    </a>`;
 
   const liveCount = ads.filter(a => a.live).length;
   const brands = new Set(ads.map(a => a.brand)).size;
   document.getElementById('winStats').innerHTML = `
-    <div class="win-stat"><b data-count="${liveCount}">${liveCount}</b><span><span class="rec-dot"></span>Ads live right now</span></div>
+    <div class="win-stat"><b data-count="${liveCount}">${liveCount}</b><span><span class="rec-dot"></span>Sample winners · all still live</span></div>
     <div class="win-stat"><b data-count="${maxDays}">${maxDays}</b><span>Days · longest run</span></div>
     <div class="win-stat"><b data-count="${brands}">${brands}</b><span>Brand${brands === 1 ? '' : 's'} · verified on Meta Ad Library</span></div>`;
 })();
