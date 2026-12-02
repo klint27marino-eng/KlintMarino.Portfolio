@@ -1040,7 +1040,7 @@
         <p class="lead-badge" data-reveal style="--d:.3s"><span class="lb-star">★</span>Lead editor for PaperFlight's Meta ads</p>
         <a class="proof-link" href="#proof" data-reveal style="--d:.35s">See client messages &amp; results ↓</a>
       </div>
-      <p class="section-note" data-reveal style="--d:.2s"><strong class="sample-flag">Just a sample</strong> of my winners. There are many more running right now. Each one links to its public Ad Library listing, so you can check it yourself.</p>
+      <p class="section-note" data-reveal style="--d:.2s"><strong class="sample-flag">Just a sample</strong> of my winners. There are many more running right now.</p>
     </div>
     <div class="win-stats" id="winStats" data-reveal></div>
     <div class="win-wrap" data-reveal style="--d:.15s">
@@ -1211,7 +1211,7 @@
           </div></div>
           <p class="ht-hook">“POV: You have the upgraded 2.0”</p>
           <div class="ht-strip"><span class="hk a">HOOK A</span><span class="body">SAME BODY</span></div>
-          <a class="ht-win" href="https://www.facebook.com/ads/library/?id=1681984153430180" target="_blank" rel="noopener">🏆 Live winner · Ad Library ↗</a>
+          <span class="ht-win">🏆 Live winner</span>
         </figure>
 
         <div class="ht-vs" aria-hidden="true">VS</div>
@@ -1456,8 +1456,6 @@
      featured: true pins the ad first with a "Best seller" ribbon (optional)
    Other cards are sorted automatically by how long they've been running.
    ===================================================================== */
-// "Many more winners" card at the end of the carousel links here (PaperFlight's live ads)
-const MORE_WINNERS_URL = 'https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=ALL&media_type=all&search_type=page&view_all_page_id=896259790229644';
 
 const WINNERS = [
   {
@@ -1556,8 +1554,7 @@ const WINNERS = [
          <div class="phone-sound">♪ SOUND ON</div>
          <div class="phone-play"><svg viewBox="0 0 24 24" fill="white"><polygon points="6,4 20,12 6,20"/></svg></div>
          <div class="phone-caption"><div class="phone-scrub"><span class="cur">00:00</span><span class="bar"><i></i></span><span class="dur">${esc(a.length || '--:--')}</span></div></div>`
-      : `<a class="ph-empty" href="${esc(a.adLibrary)}" target="_blank" rel="noopener">
-           <strong>${esc(a.title)}</strong><em>▶ WATCH<span class="wm"> ON META ↗</span></em></a>`;
+      : `<div class="ph-empty"><strong>${esc(a.title)}</strong></div>`;
     return `
     <article class="win-card${a.featured ? ' top hot' : i === longestIdx ? ' top' : ''}">
       ${ribbon(a, i)}
@@ -1573,23 +1570,17 @@ const WINNERS = [
         ${a.note ? `<p class="win-note">▲ ${esc(a.note)}</p>` : ''}
         <p class="win-hook">${esc(a.hook)}</p>
         <div class="process-tags"><span class="p-tag">${esc(a.brand)}</span><span class="p-tag">${esc(a.angle)}</span>${a.length ? `<span class="p-tag">${esc(a.length)}</span>` : ''}</div>
-        <div class="win-foot"><span>Since ${fmtDate(a.start)}</span><a href="${esc(a.adLibrary)}" target="_blank" rel="noopener">Ad Library ↗</a></div>
+        <div class="win-foot"><span>Since ${fmtDate(a.start)}</span></div>
       </div>
     </article>`;
-  }).join('') + `
-    <a class="win-more" href="${MORE_WINNERS_URL}" target="_blank" rel="noopener">
-      <span class="wm-plus">+</span>
-      <strong>Many more<br>winners live</strong>
-      <p>These ${ads.length} are just a sample. Browse the full PaperFlight Ad Library to see more of my ads running right now.</p>
-      <em>Open Ad Library ↗</em>
-    </a>`;
+  }).join('');
 
   const liveCount = ads.filter(a => a.live).length;
   const brands = new Set(ads.map(a => a.brand)).size;
   document.getElementById('winStats').innerHTML = `
     <div class="win-stat"><b data-count="${liveCount}">${liveCount}</b><span><span class="rec-dot"></span>Sample winners · all still live</span></div>
     <div class="win-stat"><b data-count="${maxDays}">${maxDays}</b><span>Days · longest run</span></div>
-    <div class="win-stat"><b data-count="${brands}">${brands}</b><span>Brand${brands === 1 ? '' : 's'} · verified on Meta Ad Library</span></div>`;
+    <div class="win-stat"><b data-count="${brands}">${brands}</b><span>Brand${brands === 1 ? '' : 's'} · running on Meta</span></div>`;
 })();
 
 (() => {
